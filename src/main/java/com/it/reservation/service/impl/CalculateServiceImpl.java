@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 
 import com.it.reservation.dto.request.StudentReqDTO;
 import com.it.reservation.dto.response.StudentResDTO;
+import com.it.reservation.entities.ReservationEntities;
 import com.it.reservation.entities.StudentEntities;
 import com.it.reservation.repository.StudentRepository;
 import com.it.reservation.service.CalculateService;
@@ -93,6 +94,26 @@ public class CalculateServiceImpl implements CalculateService{
     @Override
     public void deleteById(Long id) throws Exception {
         studentRepository.deleteById(id);
+    }
+
+    @Override
+    public Integer updateStudent(StudentReqDTO studentReq, Long id) throws Exception {
+        Integer resp = null;
+		
+		if(null != id) {
+			Optional<StudentEntities> studentOpt = studentRepository.findById(id);
+			
+			if(studentOpt.isPresent()) {
+				StudentEntities studentEntities = studentOpt.get();
+				studentEntities.setFirstName(studentReq.getFirstName());
+				studentEntities.setLastName(studentReq.getLastName());
+				studentEntities.setAge(studentReq.getAge());
+				studentEntities = studentRepository.saveAndFlush(studentEntities);
+				resp = studentEntities.getId().intValue();
+			}
+		}
+		
+		return resp;
     }
     
 }

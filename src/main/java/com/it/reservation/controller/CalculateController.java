@@ -3,13 +3,16 @@ package com.it.reservation.controller;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.it.reservation.common.AbstractCommon;
+import com.it.reservation.dto.request.ReservationReqDTO;
 import com.it.reservation.dto.request.StudentReqDTO;
 import com.it.reservation.dto.response.StudentResDTO;
 import com.it.reservation.entities.StudentEntities;
 import com.it.reservation.payload.ApiResponse;
+import com.it.reservation.payload.CustomerUserAttr;
 import com.it.reservation.service.CalculateService;
 import com.it.reservation.util.AppConstants;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.websocket.server.PathParam;
 
 import java.util.List;
@@ -22,6 +25,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 
@@ -70,6 +74,20 @@ public class CalculateController extends AbstractCommon{
     public void deleteById(@PathVariable Long id) throws Exception {
 
        calculateService.deleteById(id);
+    }
+
+    @PutMapping(value = ("/update/{id}"))
+    public ResponseEntity<ApiResponse> update(HttpServletRequest request, @RequestBody StudentReqDTO req, @PathVariable Long id) throws Exception {
+
+        ApiResponse response;
+
+        try {
+            response = getOkResponseData(calculateService.updateStudent(req, id));
+        } catch (Exception e) {
+            throw new Exception(e.getMessage());
+        }
+
+        return ResponseEntity.ok(response);
     }
     
     

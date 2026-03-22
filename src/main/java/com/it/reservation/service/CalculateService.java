@@ -18,4 +18,6 @@ public interface CalculateService {
     public Integer saveStudent(StudentReqDTO studentReq);
 
     public void deleteById(Long id) throws Exception;
+
+    public Integer updateStudent(StudentReqDTO studentReq, Long id) throws Exception;
 }
